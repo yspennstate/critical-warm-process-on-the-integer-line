@@ -1,0 +1,561 @@
+{
+  "labels": {
+    "nt:AB": [
+      "2.1",
+      "4",
+      "section*.24"
+    ],
+    "nt:C": [
+      "2.2",
+      "3",
+      "section*.22"
+    ],
+    "nt:DE": [
+      "2.2",
+      "4",
+      "section*.28"
+    ],
+    "nt:F": [
+      "2.2",
+      "4",
+      "section*.25"
+    ],
+    "nt:G": [
+      "4",
+      "6",
+      "section*.35"
+    ],
+    "nt:JmTn": [
+      "3",
+      "5",
+      "section*.31"
+    ],
+    "nt:M": [
+      "2.2",
+      "3",
+      "section*.21"
+    ],
+    "nt:Minf": [
+      "2.2",
+      "4",
+      "section*.23"
+    ],
+    "nt:N": [
+      "1",
+      "2",
+      "section*.5"
+    ],
+    "nt:P": [
+      "2.2",
+      "4",
+      "section*.26"
+    ],
+    "nt:R": [
+      "1.1",
+      "2",
+      "section*.11"
+    ],
+    "nt:RT": [
+      "6",
+      "8",
+      "section*.49"
+    ],
+    "nt:U": [
+      "2.1",
+      "3",
+      "section*.13"
+    ],
+    "nt:Ushift": [
+      "6",
+      "8",
+      "section*.44"
+    ],
+    "nt:V": [
+      "2.2",
+      "4",
+      "section*.27"
+    ],
+    "nt:Z": [
+      "5.1",
+      "6",
+      "section*.36"
+    ],
+    "nt:a": [
+      "4",
+      "5",
+      "section*.34"
+    ],
+    "nt:alpha": [
+      "1",
+      "1",
+      "section*.1"
+    ],
+    "nt:bc": [
+      "1.1",
+      "2",
+      "section*.10"
+    ],
+    "nt:d": [
+      "4",
+      "5",
+      "section*.33"
+    ],
+    "nt:delta": [
+      "1.1",
+      "2",
+      "section*.9"
+    ],
+    "nt:dj": [
+      "5.1",
+      "7",
+      "section*.42"
+    ],
+    "nt:edge": [
+      "1",
+      "2",
+      "section*.3"
+    ],
+    "nt:ef": [
+      "2.1",
+      "3",
+      "section*.14"
+    ],
+    "nt:eta": [
+      "5.1",
+      "7",
+      "section*.39"
+    ],
+    "nt:h": [
+      "5.2",
+      "7",
+      "section*.38"
+    ],
+    "nt:kLs": [
+      "2.2",
+      "3",
+      "section*.18"
+    ],
+    "nt:lambda": [
+      "2.2",
+      "3",
+      "section*.20"
+    ],
+    "nt:mean": [
+      "2.1",
+      "3",
+      "section*.17"
+    ],
+    "nt:nH": [
+      "2.2",
+      "4",
+      "section*.29"
+    ],
+    "nt:order": [
+      "6",
+      "8",
+      "section*.45"
+    ],
+    "nt:p": [
+      "6",
+      "8",
+      "section*.43"
+    ],
+    "nt:phi": [
+      "5.1",
+      "6",
+      "section*.37"
+    ],
+    "nt:psi": [
+      "1",
+      "2",
+      "section*.8"
+    ],
+    "nt:qQ": [
+      "5.1",
+      "7",
+      "section*.41"
+    ],
+    "nt:r": [
+      "3.2",
+      "5",
+      "section*.32"
+    ],
+    "nt:sigma": [
+      "1",
+      "2",
+      "section*.7"
+    ],
+    "nt:theta": [
+      "2.1",
+      "3",
+      "section*.16"
+    ],
+    "nt:tzero": [
+      "2.1",
+      "3",
+      "section*.15"
+    ],
+    "nt:vertex": [
+      "1",
+      "2",
+      "section*.4"
+    ],
+    "nt:w": [
+      "1",
+      "2",
+      "section*.6"
+    ],
+    "nt:wK": [
+      "6",
+      "8",
+      "section*.46"
+    ],
+    "nt:wj": [
+      "6",
+      "8",
+      "section*.48"
+    ],
+    "nt:wpm": [
+      "6",
+      "8",
+      "section*.47"
+    ],
+    "nt:xS": [
+      "2.2",
+      "3",
+      "section*.19"
+    ],
+    "nt:y": [
+      "3",
+      "5",
+      "section*.30"
+    ],
+    "nt:zt": [
+      "5.1",
+      "7",
+      "section*.40"
+    ],
+    "sec:comp": [
+      "5",
+      "6",
+      "section.5"
+    ],
+    "sec:cor": [
+      "6",
+      "8",
+      "section.6"
+    ],
+    "sec:diss": [
+      "2",
+      "3",
+      "section.2"
+    ],
+    "sec:flat": [
+      "3",
+      "5",
+      "section.3"
+    ],
+    "sec:intro": [
+      "1",
+      "1",
+      "section.1"
+    ],
+    "sec:level": [
+      "4",
+      "5",
+      "section.4"
+    ]
+  },
+  "pdf": "4fc044db4d3442450263985f27c11c851fd1950700ce8f47d506563fa573a84e",
+  "review": {
+    "items": {
+      "64:j@sec:comp": {
+        "reason": "local index of a neighbouring edge used inside one argument",
+        "row": 0
+      },
+      "64:u@sec:cor": {
+        "reason": "generic family of weights used to state an order",
+        "row": 0
+      },
+      "66:R_0@sec:cor": {
+        "reason": "first of the listed radii of the construction",
+        "row": 47
+      },
+      "66:w^{(j)}_i@sec:cor": {
+        "reason": "entry of the weight pattern listed as w",
+        "row": 46
+      },
+      "70:A": {
+        "reason": "a generic event used in one mixing statement",
+        "row": 0
+      },
+      "70:A'": {
+        "reason": "a second generic event used in one mixing statement",
+        "row": 0
+      },
+      "70:B": {
+        "reason": "a generic event or a bound used inside one argument",
+        "row": 0
+      },
+      "70:B'": {
+        "reason": "a second generic event or bound used inside one argument",
+        "row": 0
+      },
+      "70:C": {
+        "reason": "a generic constant whose value can change between lines",
+        "row": 0
+      },
+      "70:D": {
+        "reason": "the decreasing field listed as D and E",
+        "row": 26
+      },
+      "70:J^2": {
+        "reason": "a power of listed quantities and not a separate symbol",
+        "row": 0
+      },
+      "70:L^2": {
+        "reason": "a power of listed quantities and not a separate symbol",
+        "row": 0
+      },
+      "70:N": {
+        "reason": "the field of edge weights listed as N",
+        "row": 4
+      },
+      "70:N_0": {
+        "reason": "weight of the edge zero, listed as N",
+        "row": 4
+      },
+      "70:N_e": {
+        "reason": "weight of a named edge, listed as N",
+        "row": 4
+      },
+      "70:N_{i-1}": {
+        "reason": "weight of the left edge, listed as N",
+        "row": 4
+      },
+      "70:O": {
+        "reason": "standard asymptotic notation for a term of bounded order",
+        "row": 0
+      },
+      "70:R_{j-1}": {
+        "reason": "one of the listed radii of the construction",
+        "row": 47
+      },
+      "70:S": {
+        "reason": "the field of vertex sums listed as S",
+        "row": 17
+      },
+      "70:S_0": {
+        "reason": "vertex sum at the vertex zero listed",
+        "row": 17
+      },
+      "70:S_{i+1}": {
+        "reason": "vertex sum at the next vertex listed",
+        "row": 17
+      },
+      "70:V_a": {
+        "reason": "the integral V at an end point listed",
+        "row": 25
+      },
+      "70:V_{a'}": {
+        "reason": "the integral V at an end point listed",
+        "row": 25
+      },
+      "70:V_{i+1}": {
+        "reason": "the integral V at the next vertex listed",
+        "row": 25
+      },
+      "70:Y": {
+        "reason": "a generic field used to define the listed mean",
+        "row": 0
+      },
+      "70:Y_0": {
+        "reason": "even entry of the generic field in the definition",
+        "row": 0
+      },
+      "70:Y_1": {
+        "reason": "odd entry of the generic field in the definition",
+        "row": 0
+      },
+      "70:Y_i": {
+        "reason": "a generic field used to define the listed mean",
+        "row": 0
+      },
+      "70:\\E": {
+        "reason": "the standard symbol for expectation of random variables",
+        "row": 0
+      },
+      "70:\\Gamma": {
+        "reason": "the standard gamma function of classical analysis",
+        "row": 0
+      },
+      "70:\\Gamma'": {
+        "reason": "derivative of the standard gamma function of analysis",
+        "row": 0
+      },
+      "70:\\P": {
+        "reason": "the standard symbol for probability of an event",
+        "row": 0
+      },
+      "70:\\Z": {
+        "reason": "the standard symbol for the set of integers",
+        "row": 0
+      },
+      "70:\\Z^d": {
+        "reason": "the standard integer lattice mentioned in an open problem",
+        "row": 0
+      },
+      "70:\\artanh": {
+        "reason": "the standard inverse of the hyperbolic tangent function",
+        "row": 0
+      },
+      "70:\\phi_{\\eta\\sigma_i}": {
+        "reason": "the listed function with a product of two signs",
+        "row": 35
+      },
+      "70:\\phi_{\\sigma_i}": {
+        "reason": "the listed function with the sign at an edge",
+        "row": 35
+      },
+      "70:\\sigma": {
+        "reason": "a sign, as in the alternating sign listed",
+        "row": 6
+      },
+      "70:e^s": {
+        "reason": "a power of listed quantities and not a separate symbol",
+        "row": 0
+      },
+      "70:e^{-T/2}": {
+        "reason": "a power of listed quantities and not a separate symbol",
+        "row": 0
+      },
+      "70:e^{-at_0}": {
+        "reason": "a power of listed quantities and not a separate symbol",
+        "row": 0
+      },
+      "70:e^{-at}": {
+        "reason": "a power of listed quantities and not a separate symbol",
+        "row": 0
+      },
+      "70:e^{\\E\\psi(w_0)}": {
+        "reason": "a power of listed quantities and not a separate symbol",
+        "row": 0
+      },
+      "70:e^{\\E\\psi(w_1)}": {
+        "reason": "a power of listed quantities and not a separate symbol",
+        "row": 0
+      },
+      "70:n'^2": {
+        "reason": "a power of listed quantities and not a separate symbol",
+        "row": 0
+      },
+      "70:n^4": {
+        "reason": "a power of listed quantities and not a separate symbol",
+        "row": 0
+      },
+      "70:n^{-2}": {
+        "reason": "a power of listed quantities and not a separate symbol",
+        "row": 0
+      },
+      "70:o": {
+        "reason": "standard asymptotic notation for a term of smaller order",
+        "row": 0
+      },
+      "70:p_i": {
+        "reason": "random clock rates named only inside one open problem",
+        "row": 0
+      },
+      "70:q_j": {
+        "reason": "the listed parabola at a neighbouring edge",
+        "row": 39
+      },
+      "70:r_m": {
+        "reason": "the flat time of index m listed as r",
+        "row": 30
+      },
+      "70:u'": {
+        "reason": "second generic family of weights used to state an order",
+        "row": 0
+      },
+      "70:u'_e": {
+        "reason": "even entry of a second generic family of weights",
+        "row": 0
+      },
+      "70:u'_i": {
+        "reason": "one entry of a second generic family of weights",
+        "row": 0
+      },
+      "70:u^{(j)}_i": {
+        "reason": "entry of the auxiliary weights listed as u",
+        "row": 47
+      },
+      "70:u_e": {
+        "reason": "even entry of a generic family of weights",
+        "row": 0
+      },
+      "70:u_i": {
+        "reason": "one entry of a generic family of weights",
+        "row": 0
+      },
+      "70:v": {
+        "reason": "dummy time variable used inside bounds and integrals",
+        "row": 0
+      },
+      "70:v^{-1/2}": {
+        "reason": "a power of listed quantities and not a separate symbol",
+        "row": 0
+      },
+      "70:x": {
+        "reason": "the field of normalised weights listed as x",
+        "row": 17
+      },
+      "70:x_0": {
+        "reason": "normalised weight of a particular edge listed",
+        "row": 17
+      },
+      "70:x_1": {
+        "reason": "normalised weight of a particular edge listed",
+        "row": 17
+      },
+      "70:x_h": {
+        "reason": "normalised weight at the edge h, listed",
+        "row": 17
+      },
+      "70:x_{-1}": {
+        "reason": "normalised weight of a particular edge listed",
+        "row": 17
+      },
+      "70:x_{i-1}": {
+        "reason": "normalised weight of the left edge listed",
+        "row": 17
+      },
+      "70:y_h": {
+        "reason": "the alternating profile at the edge h",
+        "row": 28
+      },
+      "70:y_j": {
+        "reason": "the alternating profile at another edge listed",
+        "row": 28
+      },
+      "70:y_{i-1}": {
+        "reason": "the alternating profile at the left edge",
+        "row": 28
+      },
+      "70:z": {
+        "reason": "a real argument of the listed function in an estimate",
+        "row": 0
+      },
+      "70:z^2": {
+        "reason": "a power of listed quantities and not a separate symbol",
+        "row": 0
+      },
+      "70:z_j": {
+        "reason": "the listed field z at a neighbouring edge",
+        "row": 37
+      }
+    },
+    "source": "2495a33ff6edece5aeb75aaa1abb80dd3353e6167ab96e9838a1cd7e2a998c67"
+  },
+  "source": "2495a33ff6edece5aeb75aaa1abb80dd3353e6167ab96e9838a1cd7e2a998c67",
+  "version": "1.0"
+}

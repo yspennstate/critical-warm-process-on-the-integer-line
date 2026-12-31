@@ -1,0 +1,620 @@
+\documentclass[11pt]{amsart}
+
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{microtype}
+\usepackage{longtable,array,booktabs}
+\usepackage[hidelinks]{hyperref}
+\usepackage{xurl}
+
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem*{conjecture}{Conjecture}
+\theoremstyle{definition}
+\newtheorem{problem}{Problem}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+
+\numberwithin{equation}{section}
+
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\E}{\mathbb{E}}
+\renewcommand{\P}{\mathbb{P}}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\artanh}{\operatorname{artanh}}
+\newcommand{\mean}[1]{\langle #1\rangle}
+
+\title[The critical WARM process on the integer line]{The critical WARM process on the integer line}
+
+\author{Yitzchak Shmalo}
+\thanks{Einstein Institute of Mathematics and the Rachel and Selim Benin School of Computer Science and Engineering, The Hebrew University of Jerusalem, Jerusalem, Israel. Work done while in research partnership with Axia (BRAG Research Partnership). Email: \texttt{yitzchak.shmalo@mail.huji.ac.il}}
+
+\subjclass[2020]{60K35, 60F15, 60G44}
+\keywords{reinforcement, WARM, P\'olya urn, interacting urns, strong law of large numbers, digamma function}
+
+\pagestyle{plain}
+
+\begin{document}
+
+\begin{abstract}
+Every vertex of the integer line carries an independent Poisson clock of rate one, and every edge carries a positive weight. When a clock rings, one of the two edges at that vertex is chosen with probability proportional to its weight, and its weight grows by one. A conjecture stated by Kleptsyn, from joint work with Hirsch and Holmes, says that the weight of every edge, divided by the time, tends to one almost surely. We prove this when all initial weights are equal. For initial weights that are bounded above and away from zero, and stationary and ergodic under translation by two, the limits are $1+c$ on the even edges and $1-c$ on the odd edges, with an explicit constant $c$. If the even edges start with weight $2$ and the odd edges with weight $1$, the limits are $2e/(e+1)$ and $2/(e+1)$. There are also initial weights in $\{1,2\}$ for which the weight of an edge divided by the time has no limit.
+\end{abstract}
+
+\date{December 2026}
+\maketitle
+
+\section{Introduction}\label{sec:intro}
+
+\phantomsection\label{nt:alpha}Let every vertex of a graph carry an independent Poisson clock, and let every edge $e$ carry a weight $N_e(t)>0$. When the clock at a vertex rings, one of the edges at this vertex is chosen, with probability proportional to $N_e^\alpha$, and the weight of the chosen edge increases by one. Van der Hofstad, Holmes, Kuznetsov and Ruszel~\cite{HHKR} introduced this model in discrete time, for $\alpha>1$, as a toy model for the reinforcement of neural connections. It is known as WARM. Every edge belongs to two urns, one at each endpoint, and the urns interact through their common edges.
+
+For $\alpha<1$ the process forgets its initial weights. Couzini\'e and Hirsch~\cite[Theorem~2.2]{CH} proved for unit initial weights and clocks of rate one that $N_e(t)/t$ converges almost surely to a deterministic limit on every graph of bounded degree when $\alpha<1/2$, and on $\Z$ for all $\alpha<1$. Qin~\cite{Qin} proved the convergence for all $\alpha<1$ on every countable graph of bounded degree, with bounded firing rates and arbitrary positive initial weights, and the limit does not depend on these weights. By~\cite[Remark~1.2]{Qin}, Angel, Hermon and Yao~\cite{AHY} proved this convergence, which is conjectured in~\cite[Conjecture~2.1]{CH}, independently.
+
+We consider $\alpha=1$, where the process is a system of linear urns. For clocks of rate one the equilibrium on a cycle of odd length is unique, and on a cycle of even length the equilibria have the form $a,b,a,b,\dots$ with $a+b=2$~\cite[Section~3]{Kle}. On the even cycle the limit of the weights divided by the time is a random equilibrium. Its law for unit initial weights is due to Holmes and Kleptsyn, and a proof is in~\cite[Corollary~7]{Shm}. When the length of the cycle grows, this law tends to the point mass at $(1,1)$. With this motivation the following conjecture is stated in Kleptsyn's report on joint work with Hirsch and Holmes~\cite[Conjecture~2]{Kle}, and in~\cite[Conjecture~2]{Ale}.
+
+\begin{conjecture}
+On $\Z$ with clocks of rate one and $\alpha=1$, almost surely $N_e(t)/t\to1$ for every edge $e$.
+\end{conjecture}
+
+In both texts the initial weights $N_e(0)$ are given and no condition on them is stated. Both write the conclusion as $x_v(t)\to1$ for all $v$, and we read this as $N_e(t)/t\to1$ for every edge $e$. The critical regime is the subject of work of Holmes and Kleptsyn in preparation~\cite{HK}, which is not available to us. By a personal communication of M.~Holmes that is reported in~\cite[Section~4]{Shm}, the limit on the half-line, with a clock of rate $1/2$ at the origin, is known to them.
+
+\subsection*{Results}
+\phantomsection\label{nt:edge}We denote by $i$ the edge between the vertices $i$ and $i+1$. \phantomsection\label{nt:vertex}So the vertex $i$ has the edges $i-1$ and $i$. \phantomsection\label{nt:N}We write $N_i(t)$ for the weight of the edge $i$ at time $t$, \phantomsection\label{nt:w}$w_i=N_i(0)$ and \phantomsection\label{nt:sigma}$\sigma_i=(-1)^i$. \phantomsection\label{nt:psi}Let $\psi=\Gamma'/\Gamma$ be the digamma function.
+
+\begin{theorem}\label{thm:main}
+\phantomsection\label{nt:delta}Let $0<\delta\le1$ and let $(w_i)_{i\in\Z}$ be random with $\delta\le w_i\le1/\delta$, independent of the clocks and of the choices at the rings, with a law that is stationary and ergodic under translation by two. \phantomsection\label{nt:bc}Put
+\begin{equation}\label{eq:c}
+ b=\tfrac12\bigl(\E\psi(w_0)-\E\psi(w_1)\bigr),\qquad c=\tanh b .
+\end{equation}
+\phantomsection\label{nt:R}Then almost surely, for every $R<\infty$,
+\begin{equation}\label{eq:main}
+ \sup_{|i|\le R\sqrt{\log t}}\Bigl|\frac{N_i(t)}t-1-\sigma_i c\Bigr|\longrightarrow0\qquad(t\to\infty).
+\end{equation}
+\end{theorem}
+
+In particular $N_i(t)/t\to1+\sigma_ic$ for every $i$. The two limits can also be written as
+\[
+ 1+c=\frac{2e^{\E\psi(w_0)}}{e^{\E\psi(w_0)}+e^{\E\psi(w_1)}},\qquad
+ 1-c=\frac{2e^{\E\psi(w_1)}}{e^{\E\psi(w_0)}+e^{\E\psi(w_1)}} .
+\]
+
+\begin{corollary}\label{cor:periodic}
+Let the initial weights be deterministic.
+\begin{enumerate}
+\item[(a)] If all $w_i$ are equal, then almost surely $N_i(t)/t\to1$ for every $i$.
+\item[(b)] If $w$ has an even period $p$, then almost surely $N_i(t)/t\to1+\sigma_i\tanh b$ for every $i$, where $b=\frac1p\sum_{i=0}^{p-1}\sigma_i\psi(w_i)$. The limits do not change if finitely many of the initial weights are replaced by other positive numbers.
+\item[(c)] If $w_i=2$ for even $i$ and $w_i=1$ for odd $i$, then almost surely $N_i(t)/t\to2e/(e+1)$ for even $i$ and $N_i(t)/t\to2/(e+1)$ for odd $i$.
+\end{enumerate}
+\end{corollary}
+
+So the conjecture holds when all edges start with the same weight, and in particular for unit initial weights. By (c) it does not hold for every choice of the initial weights. In contrast to the case $\alpha<1$, the process remembers its start. The next result shows that for general bounded weights there need not be a limit at all.
+
+\begin{proposition}\label{prop:nolimit}
+There are deterministic initial weights $w_i\in\{1,2\}$, $i\in\Z$, for which almost surely $N_0(t)/t$ has no limit as $t\to\infty$.
+\end{proposition}
+
+\subsection*{The proof}
+On a finite even cycle the alternating sum $\sum_i\sigma_i\psi(N_i(t))$ is a martingale. This is an observation of Holmes and Kleptsyn, see~\cite[Theorem~1]{Shm}, where it is stated for unit initial weights. Since the martingale converges, the limit of $N_i(t)/t$ on the cycle can be read off from it. The paper~\cite{Shm} uses this on finite graphs. On $\Z$ the corresponding sum is infinite, and~\cite{Shm} does not prove convergence there. The averages of $\sigma_i\psi(N_i)$ over intervals are not conserved, because there is a flow through the endpoints.
+
+We work in logarithmic time $s\approx\log t$. In Section~\ref{sec:diss} we use the mean of $\psi(N_i)$ over the line as a Lyapunov function and obtain
+\[
+ \E\int_0^\infty (S_i-2)^2/S_i\,ds<\infty ,
+\]
+where $S_i$ is the sum of the two weights at the vertex $i$, divided by $L\approx t$. This has two consequences. Let $T$ be a large time and $J$ a large fixed number. First, among the logarithmic times in $[T/2,T]$ there is one, $r$, at which the alternating profile $\sigma_i(N_i/L-1)$ is almost constant on an interval of length $J\sqrt T$ (Section~\ref{sec:flat}). Second, the flow through a typical vertex up to the time $T$ is $o(\sqrt T)$. So the average of $\sigma_i\psi(N_i)$ over an interval of length $J\sqrt T$ is conserved up to $o(1)$, and it identifies the constant (Section~\ref{sec:level}). Finally, the alternating profile solves a discrete parabolic equation with a small martingale noise, and a comparison with a parabola shows that the value at the edge $0$ changes by at most $O(J^{-2})+o(1)$ between the times $r$ and $2T$ (Section~\ref{sec:comp}). Since $J$ is arbitrary, this proves the theorem. The corollary and the proposition follow in Section~\ref{sec:cor}. The estimates on the scale $\sqrt{\log t}$ agree with the heuristic equation for the alternating profile in~\cite[Section~4]{Shm}, which was derived there without proof.
+
+\section{The dissipation estimate}\label{sec:diss}
+
+\subsection{Construction and ergodicity}
+Let every vertex $i$ carry a Poisson clock of rate one, \phantomsection\label{nt:U}and give every ring of a clock an independent mark $U$, uniform on $[0,1]$. All clocks and marks are independent of each other and of $w$. \phantomsection\label{nt:ef}The two edges at a vertex are an even edge $e$ and an odd edge $f$. When the clock rings at time $t$ with mark $U$, the weight of $e$ increases by one if $U<N_e(t-)/(N_e(t-)+N_f(t-))$, and otherwise the weight of $f$ increases by one.
+
+\phantomsection\label{nt:tzero}Fix $t_0<\infty$. A vertex whose clock does not ring during $[0,t_0]$ is called silent. Almost surely there are infinitely many silent vertices on both sides of $0$. On $[0,t_0]$ the weights of the edges between two consecutive silent vertices depend only on the initial weights of these edges and on the clocks and marks of the vertices between them. So the process is well defined on $[0,t_0]$ for every $t_0$. (For general graphs of bounded degree see~\cite[Section~2]{HHKabs}. There $\alpha>1$ is assumed, and the construction does not use it.) The whole path $(N_i(t))_{i\in\Z,\,t\ge0}$ is a measurable function of $w$ and of the marked clocks, and this function commutes with the translation by two.
+
+The joint law of $w$ and the marked clocks is stationary and ergodic under the translation by two. To see this, \phantomsection\label{nt:theta}let $\theta$ and $\tau$ be the translations by two of the clocks and of $w$. For events $A,A'$ of the clocks and $B,B'$ of $w$ we have $\P(A\cap\theta^{-j}A')\to\P(A)\P(A')$ as $j\to\infty$, because the clocks are independent, and the averages of $\P(B\cap\tau^{-j}B')$ over $j=1,\dots,l$ tend to $\P(B)\P(B')$ as $l\to\infty$, because $w$ is ergodic. So the averages of the products tend to $\P(A)\P(A')\P(B)\P(B')$. The finite disjoint unions of such products form an algebra that generates the $\sigma$-algebra, and this implies ergodicity. It follows that all fields below that are functions of the paths are stationary and ergodic under the translation by two.
+
+\phantomsection\label{nt:mean}If $(Y_i)$ is such a field and $Y_i$ is integrable, we write $\mean Y=\frac12(\E Y_0+\E Y_1)$.
+
+\subsection{Logarithmic time}
+\phantomsection\label{nt:kLs}Put $k=\mean w\in[\delta,1/\delta]$, $L=t+k$ and $s=\log(1+t/k)$. So $L=ke^s$ and $dt=L\,ds$. \phantomsection\label{nt:xS}Let
+\[
+ x_i=N_i/L,\qquad S_i=x_{i-1}+x_i .
+\]
+We regard these as functions of $s\ge0$, and we write $N_i(s)$ for the weight at the time $t=k(e^s-1)$ when the argument is a logarithmic time. \phantomsection\label{nt:lambda}The weight of the edge $i$ increases at the rate
+\begin{equation}\label{eq:rate}
+ \lambda_i=\frac{x_i}{S_i}+\frac{x_i}{S_{i+1}}\le2
+\end{equation}
+per unit of time $t$. By stationarity $\E(x_1/S_2)=\E(x_{-1}/S_0)$, and therefore
+\[
+ \mean\lambda=\tfrac12\E\Bigl(\frac{x_{-1}+x_0}{S_0}+\frac{x_0+x_1}{S_1}\Bigr)=1 .
+\]
+Hence $\mean{N(t)}=k+t=L$, $\mean x=1$ and $\mean S=2$ at all times.
+
+\phantomsection\label{nt:M}Since $\psi(q+1)-\psi(q)=1/q$, the process
+\begin{equation}\label{eq:M}
+ M_i(s)=\psi(N_i)-\psi(w_i)-\int_0^s\Bigl(\frac1{S_i}+\frac1{S_{i+1}}\Bigr)du
+\end{equation}
+is a local martingale. \phantomsection\label{nt:C}Its jump when $N_i$ increases from $q$ to $q+1$ is $1/q$, so its quadratic variation is at most
+\[
+ C_\delta=\sum_{j\ge0}(\delta+j)^{-2} .
+\]
+\phantomsection\label{nt:Minf}So $M_i$ is a martingale that is bounded in $L^2$. It converges almost surely and in $L^2$ to a limit $M_i(\infty)$ with mean zero, and $\sup_s|M_i(s)|$ is in $L^2$.
+
+\begin{lemma}\label{lem:diss}
+\phantomsection\label{nt:AB}Put
+\[
+ A_i=\int_0^\infty\frac{(S_i-2)^2}{2S_i}\,ds,\qquad
+ B_i=\int_0^\infty\Bigl(\frac1{S_i}-\frac12\Bigr)^2ds .
+\]
+Then $\E A_i<\infty$ and $\E B_i<\infty$.
+\end{lemma}
+
+\begin{proof}
+\phantomsection\label{nt:F}Let $F(s)=\mean{\psi(N)}-\log L$. By~\eqref{eq:M} and stationarity
+\[
+ F(s)-F(0)=\int_0^s\bigl(2\mean{1/S}-1\bigr)du=\int_0^s\Bigl\langle\frac{(S-2)^2}{2S}\Bigr\rangle du ,
+\]
+because $(S-2)^2/(2S)=S/2-2+2/S$ and $\mean S=2$. Since $\psi(q)<\log q$ for $q>0$, Jensen's inequality gives $\mean{\psi(N)}\le\log\mean N=\log L$. So $F\le0$. Moreover $F(0)\ge\psi(\delta)-\log(1/\delta)$. Hence $\mean A\le-F(0)<\infty$.
+
+We have
+\[
+ \Bigl(\frac1{S_i}-\frac12\Bigr)^2=\frac1{2S_i}\cdot\frac{(S_i-2)^2}{2S_i} .
+\]
+So on the set where $S_i\ge1/2$ the integrand of $B_i$ is at most that of $A_i$. \phantomsection\label{nt:P}Let $P_i(t)$ be the number of rings of the vertex $i$ up to the time $t$. Each of them adds one to $N_{i-1}+N_i$. So $N_{i-1}+N_i\ge2\delta+P_i(t)$. If $S_i<1/2$, then $P_i(t)<L/2=(t+k)/2$, and the probability of this is at most $Ce^{-at}$ with constants $a>0$ and $C$ that depend only on $\delta$. On this set the integrand of $B_i$ is at most $S_i^{-2}\le L^2/(2\delta)^2$. Its contribution to $\E B_i$ is therefore at most
+\[
+ \int_0^\infty\frac{L^2}{4\delta^2}\,Ce^{-at}\,\frac{dt}L<\infty .\qedhere
+\]
+\end{proof}
+
+\phantomsection\label{nt:V}Put
+\[
+ V_i(s)=\int_0^s\Bigl(\frac1{S_i}-\frac12\Bigr)du .
+\]
+By the Cauchy--Schwarz inequality
+\begin{equation}\label{eq:V1}
+ \sup_{u\le v}|V_i(u)|\le\sqrt{vB_i}\qquad(v>0) .
+\end{equation}
+If we split the integral at a fixed time $H$, then the same inequality gives for $v\ge H$
+\[
+ v^{-1/2}\sup_{u\le v}|V_i(u)|\le v^{-1/2}\sup_{u\le H}|V_i(u)|+\Bigl(\int_H^\infty\Bigl(\frac1{S_i}-\frac12\Bigr)^2du\Bigr)^{1/2} .
+\]
+Letting first $v\to\infty$ and then $H\to\infty$, we get almost surely
+\begin{equation}\label{eq:V2}
+ v^{-1/2}\sup_{u\le v}|V_i(u)|\longrightarrow0\qquad(v\to\infty) .
+\end{equation}
+By~\eqref{eq:M} we have $\psi(N_i(s))=\psi(w_i)+M_i(s)+V_i(s)+V_{i+1}(s)+s$. So $N_i(s)\to\infty$ almost surely, for every $i$.
+
+\begin{lemma}\label{lem:avg}
+\phantomsection\label{nt:DE}For $H>0$ let $(D_i(H))_{i\in\Z}$ be nonnegative functions of the paths, defined in the same way for all $i$ up to translation by two. Assume that $D_i(H)$ is nonincreasing in $H$, that $D_i(H)\le E_i$ for an integrable stationary field $(E_i)$, and that $D_i(H)\to0$ almost surely as $H\to\infty$. \phantomsection\label{nt:nH}Let $n_m\to\infty$ be integers and let $H_m\to\infty$. Then almost surely
+\[
+ \frac1{n_m}\sum_{|i|\le n_m}D_i(H_m)\longrightarrow0\qquad(m\to\infty) .
+\]
+\end{lemma}
+
+\begin{proof}
+Let $H$ be a positive integer. For large $m$ we have $D_i(H_m)\le D_i(H)$ for all $i$. By the ergodic theorem for the even and for the odd indices the upper limit of the averages is at most $2\mean{D(H)}$. By dominated convergence $\mean{D(H)}\to0$ as $H\to\infty$.
+\end{proof}
+
+\section{A time at which the profile is flat}\label{sec:flat}
+
+\phantomsection\label{nt:y}Let
+\[
+ y_i=\sigma_i(x_i-1) .
+\]
+Then
+\begin{equation}\label{eq:ydiff}
+ y_i-y_{i-1}=\sigma_i(x_i-1)+\sigma_i(x_{i-1}-1)=\sigma_i(S_i-2) .
+\end{equation}
+\phantomsection\label{nt:JmTn}In this and the next two sections $J\ge1$ is a fixed integer, $m$ is a positive integer, and
+\[
+ T=2^m,\qquad n=\lfloor J\sqrt T\rfloor .
+\]
+All statements hold almost surely for all sufficiently large $m$, and $o(\cdot)$ refers to $m\to\infty$ for a fixed realisation.
+
+\begin{lemma}\label{lem:upper}
+We have $x_i(s)\le4$ for $|i|\le n+2$ and all $s\ge T/2$.
+\end{lemma}
+
+\begin{proof}
+We have $N_i(t)\le w_i+P_i(t)+P_{i+1}(t)$. The probability that $P_i(t)>3t/2$ for some $t\ge t_0$ is at most $Ce^{-at_0}$ with absolute constants $a,C>0$ and all $t_0\ge1$. To see this, bound $P_i$ on $[j,j+1]$ by $P_i(j+1)$ and sum the Poisson tails over the integers $j\ge t_0-1$. The time $s=T/2$ corresponds to $t_0=k(e^{T/2}-1)$. Since $(2n+6)e^{-at_0}$ is summable over $m$, the Borel--Cantelli lemma gives $N_i(t)\le1/\delta+3t$ for the required $i$ and all $t\ge t_0$, if $m$ is large. This is at most $4L$ as soon as $t\ge1/\delta$.
+\end{proof}
+
+\begin{lemma}\label{lem:flat}
+\phantomsection\label{nt:r}There is a time $r=r_m\in[T/2,T]$ with
+\begin{equation}\label{eq:flat}
+ \max_{|i|,|j|\le n}|y_i(r)-y_j(r)|=o(1) .
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+Apply Lemma~\ref{lem:avg} to $D_i(H)=\int_H^\infty(S_i-2)^2/(2S_i)\,ds$, with $E_i=A_i$, $n_m=n$ and $H_m=T/2$. By Lemma~\ref{lem:upper} we have $S_i\le8$ for $|i|\le n$ and $s\ge T/2$, and then $(S_i-2)^2\le16(S_i-2)^2/(2S_i)$. By~\eqref{eq:ydiff}
+\[
+ \int_{T/2}^T\ \sum_{i=-n+1}^n(y_i-y_{i-1})^2\,ds=o(n) .
+\]
+So there is an $r\in[T/2,T]$ at which the sum is $o(n/T)$. By the Cauchy--Schwarz inequality the left side of~\eqref{eq:flat} is at most
+\[
+ \sqrt{2n}\ \Bigl(\sum_{i=-n+1}^n(y_i(r)-y_{i-1}(r))^2\Bigr)^{1/2}=o(n/\sqrt T)=o(1) .\qedhere
+\]
+\end{proof}
+
+The time $r$ depends on the whole path and is not a stopping time. For this reason all estimates below that are used at the time $r$ are uniform in the time.
+
+\section{The level of the profile}\label{sec:level}
+
+\begin{lemma}\label{lem:level}
+With $c$ as in~\eqref{eq:c} we have $\max_{|i|\le n}|y_i(r)-c|=o(1)$.
+\end{lemma}
+
+\begin{proof}
+\phantomsection\label{nt:d}Put $d(q)=\psi(q)-\log q$. This function is bounded on $[\delta,\infty)$ and tends to $0$ at infinity. By~\eqref{eq:M} and the definition of $V_i$ we have, for all $i$ and $s$,
+\begin{equation}\label{eq:log}
+ \sigma_i\log x_i(s)=\sigma_i\bigl(\psi(w_i)-\log k+M_i(s)-d(N_i(s))\bigr)+\sigma_i\bigl(V_i(s)+V_{i+1}(s)\bigr) .
+\end{equation}
+
+\emph{Choice of an interval.} Apply Lemma~\ref{lem:avg} to $D_i(H)=\sup_{v\ge H}v^{-1/2}\sup_{u\le v}|V_i(u)|$, with $E_i=\sqrt{B_i}$ and $H_m=T$. The assumptions hold by~\eqref{eq:V1} and~\eqref{eq:V2}. \phantomsection\label{nt:a}Since both $[-n,-n/2]$ and $[n/2,n]$ contain at least $n/2$ integers, there are vertices $a\in[-n,-n/2]$ and $a'\in[n/2,n]$ with
+\begin{equation}\label{eq:ends}
+ \sup_{u\le T}\bigl(|V_a(u)|+|V_{a'}(u)|\bigr)=o(\sqrt T) .
+\end{equation}
+We sum~\eqref{eq:log} over $a\le i<a'$ at the time $s=r$. In the sum of the last terms every $V_j$ with $a<j<a'$ appears twice with opposite signs. What remains is $\sigma_aV_a(r)+\sigma_{a'-1}V_{a'}(r)$. By~\eqref{eq:ends} and $a'-a\ge n$ this is $o(a'-a)$.
+
+\emph{The other terms.} \phantomsection\label{nt:G}The field $G_i=\sigma_i(\psi(w_i)-\log k+M_i(\infty))$ is stationary under translation by two and integrable, and $\mean G=b$ because $M_0(\infty)$ and $M_1(\infty)$ have mean zero. By the ergodic theorem $\sum_{0\le i<j}G_i=jb+o(j)$ as $j\to\infty$, and similarly on the negative half-line. So the sum of $G_i$ over $a\le i<a'$ is $(a'-a)b+o(n)$, no matter how $a$ and $a'$ depend on $m$. We replace $M_i(\infty)$ by $M_i(r)-d(N_i(r))$. Apply Lemma~\ref{lem:avg} to
+\[
+ D_i(H)=\sup_{u\ge H}\bigl(|M_i(u)-M_i(\infty)|+|d(N_i(u))|\bigr),\qquad H_m=T/2 ,
+\]
+with $E_i=2\sup_u|M_i(u)|+\sup_{q\ge\delta}|d(q)|$. It shows that the total error is $o(n)$. We conclude that
+\begin{equation}\label{eq:meanlog}
+ \frac1{a'-a}\sum_{a\le i<a'}\sigma_i\log x_i(r)\longrightarrow b .
+\end{equation}
+
+\emph{Identification.} We have $\sigma_i\log x_i=\log(1+y_i)$ for even $i$ and $\sigma_i\log x_i=-\log(1-y_i)$ for odd $i$. Since $x_i>0$, we have $y_i>-1$ for even $i$ and $y_i<1$ for odd $i$. By~\eqref{eq:flat} every limit point $v$ of $y_0(r_m)$ as $m\to\infty$ lies in $[-1,1]$, and along the corresponding subsequence $y_i(r)\to v$ uniformly in $|i|\le n$. If $v=1$, then the terms with odd $i$ in~\eqref{eq:meanlog} tend to $+\infty$ uniformly and those with even $i$ tend to $\log2$, which contradicts~\eqref{eq:meanlog}. Similarly $v\ne-1$. So $-1<v<1$, and the left side of~\eqref{eq:meanlog} tends to $\frac12\log(1+v)-\frac12\log(1-v)=\artanh v$. Hence $v=\tanh b=c$. Together with~\eqref{eq:flat} this proves the lemma.
+\end{proof}
+
+\section{Comparison with a parabola}\label{sec:comp}
+
+\subsection{The equation for the profile}
+\phantomsection\label{nt:Z}Let
+\[
+ Z_i(s)=\sigma_i\int_0^{t(s)}\frac{dN_i(v)-\lambda_i(v)\,dv}{v+k},\qquad t(s)=k(e^s-1) .
+\]
+This is a martingale. Since $dx_i=L^{-1}dN_i-x_i\,ds$, we have $dy_i=\sigma_i(\lambda_i-x_i)\,ds+dZ_i$. Let $j=i\pm1$ be a neighbour of the edge $i$. The sum of $x$ at the common vertex is
+\[
+ S=x_i+x_j=2-\sigma_i(y_j-y_i),
+\]
+\phantomsection\label{nt:phi}because $\sigma_j=-\sigma_i$. So
+\[
+ \sigma_i\Bigl(\frac1S-\frac12\Bigr)=\sigma_i\,\frac{2-S}{2S}=\phi_{\sigma_i}(y_j-y_i),\qquad
+ \phi_\sigma(z)=\frac{z}{4-2\sigma z} .
+\]
+By~\eqref{eq:rate} the profile solves
+\begin{equation}\label{eq:y}
+ dy_i=x_i\sum_{j=i\pm1}\phi_{\sigma_i}(y_j-y_i)\,ds+dZ_i .
+\end{equation}
+The function $\phi_\sigma$ is increasing on $\{z:\sigma z<2\}$, since its derivative is $4/(4-2\sigma z)^2$. All differences in~\eqref{eq:y} lie in this set, because $S>0$. For $|z|\le1$ we have
+\begin{equation}\label{eq:phi}
+ \Bigl|\phi_\sigma(z)-\frac z4\Bigr|=\frac{z^2}{4|2-\sigma z|}\le\frac{z^2}4 .
+\end{equation}
+
+\begin{lemma}\label{lem:noise}
+For all sufficiently large $m$ we have $|Z_i(u)-Z_i(v)|\le n^{-2}$ for all $|i|\le n$ and all $u,v\ge T/2$.
+\end{lemma}
+
+\begin{proof}
+By~\eqref{eq:rate} the expected quadratic variation of $Z_i$ after the logarithmic time $T/2$ is at most $\int 2(t+k)^{-2}dt=2e^{-T/2}/k$. By Doob's inequality the probability that the assertion fails for one $i$ is at most $Cn^4e^{-T/2}$, where $C$ depends on $\delta$. So the probability that it fails for some $|i|\le n$ is at most $C(2n+1)n^4e^{-T/2}$. This is summable over $m$, because $n\le J\sqrt T$ and $T=2^m$.
+\end{proof}
+
+\begin{lemma}\label{lem:comp}
+\phantomsection\label{nt:h}Let $h$ be an edge and $n'\ge4$ an integer with $|h|+n'\le n$. Then for all sufficiently large $m$, uniformly in such $h$ and $n'$,
+\[
+ \sup_{T\le s\le2T}|y_h(s)-c|\le\max_{|i|\le n}|y_i(r)-c|+\frac{500\,T}{n'^2}+\frac1{n'^2} .
+\]
+\end{lemma}
+
+\begin{proof}
+\phantomsection\label{nt:eta}Let $\eta\in\{1,-1\}$, $z_i=\eta(y_i-c)$ \phantomsection\label{nt:zt}and
+\[
+ \tilde z_i(s)=z_i(s)-\eta\bigl(Z_i(s)-Z_i(r)\bigr),\qquad r\le s\le2T .
+\]
+By Lemma~\ref{lem:noise} we have $|\tilde z_i-z_i|\le n^{-2}\le n'^{-2}$ for $|i|\le n$. Since $\eta\phi_\sigma(\eta z)=\phi_{\eta\sigma}(z)$, equation~\eqref{eq:y} shows that $\tilde z_i$ is absolutely continuous with
+\[
+ \frac{d\tilde z_i}{ds}=x_i\sum_{j=i\pm1}\phi_{\eta\sigma_i}(z_j-z_i) .
+\]
+\phantomsection\label{nt:qQ}Put $q_i=5(i-h)^2/n'^2$ and
+\[
+ Q(s)=\max\Bigl(0,\max_{|i-h|\le n'}(\tilde z_i(s)-q_i)\Bigr) .
+\]
+By Lemma~\ref{lem:upper} we have $0<x_i\le4$, so $|y_i|\le3$ and $|z_i|<4$. So $\tilde z_i-q_i<0$ at the two ends $i=h\pm n'$. \phantomsection\label{nt:dj}Suppose that $Q(s)>0$, and let $i$ be an index at which the maximum is attained. Then $|i-h|<n'$, and for $j=i\pm1$
+\[
+ z_j-z_i\le\tilde z_j-\tilde z_i+\frac2{n'^2}\le q_j-q_i+\frac2{n'^2}=:d_j .
+\]
+We have $|q_j-q_i|\le5(2n'+1)/n'^2$, so $|d_j|\le(10n'+7)/n'^2\le12/n'$ and, for $n'\ge12$, $|d_j|\le1$. The sum of the two numbers $d_j$ is $10/n'^2+4/n'^2=14/n'^2$. By the monotonicity of $\phi$ and~\eqref{eq:phi}
+\[
+ \sum_{j=i\pm1}\phi_{\eta\sigma_i}(z_j-z_i)\le\sum_{j=i\pm1}\Bigl(\frac{d_j}4+\frac{d_j^2}4\Bigr)\le\frac{14}{4n'^2}+\frac{2\cdot144}{4n'^2}<\frac{76}{n'^2} .
+\]
+Since $x_i\le4$, the derivative of $\tilde z_i$ is less than $304/n'^2$. The function $Q$ is absolutely continuous, and at almost every $s$ with $Q(s)>0$ its derivative equals the derivative of $\tilde z_i$ for every index $i$ at which the maximum is attained: the function $Q-\tilde z_i+q_i$ is nonnegative and vanishes at $s$. So $Q'\le304/n'^2$ almost everywhere. Since $2T-r\le3T/2$, we get for $r\le s\le2T$
+\[
+ z_h(s)\le\tilde z_h(s)+\frac1{n'^2}\le Q(s)+\frac1{n'^2}\le Q(r)+\frac{304}{n'^2}\cdot\frac{3T}2+\frac1{n'^2} ,
+\]
+and $Q(r)\le\max_{|i|\le n}|y_i(r)-c|$, because $\tilde z_i(r)=z_i(r)$. The two choices of $\eta$ give the lemma for $n'\ge12$. If $4\le n'<12$, then $500T/n'^2\ge4$ for large $m$, and the assertion is trivial.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:main}]
+Let $R\ge1$ be an integer and let $J\ge4R+1$. If $s\in[T,2T]$ and $|h|\le R\sqrt s$, then $|h|\le R\sqrt{2T}\le n/2$ for large $m$. We use Lemma~\ref{lem:comp} with $n'=\lfloor n/2\rfloor$. By Lemma~\ref{lem:level} the first term on the right tends to zero, and $T/n'^2\to4/J^2$. The intervals $[2^m,2^{m+1}]$ cover $[2,\infty)$. So almost surely
+\[
+ \limsup_{s\to\infty}\ \sup_{|h|\le R\sqrt s}|y_h(s)-c|\le\frac{2000}{J^2} .
+\]
+This holds simultaneously for all integers $J\ge4R+1$ and all $R$. Letting $J\to\infty$, we see that the left side is zero. Since $|y_h-c|=|x_h-1-\sigma_hc|$, $x_h\le4$, $N_h/t=x_h(t+k)/t$ and $s=\log(1+t/k)$ is $\log t+O(1)$, this is~\eqref{eq:main} with any smaller $R$.
+\end{proof}
+
+\section{Periodic weights, finite changes, and weights without a limit}\label{sec:cor}
+
+\begin{proof}[Proof of Corollary~\ref{cor:periodic}]
+Constant weights are stationary and ergodic, and $b=0$. This proves (a).
+
+\phantomsection\label{nt:p}Let $w$ have the even period $p$. \phantomsection\label{nt:Ushift}Let $U$ be uniform on $\{0,2,\dots,p-2\}$ and independent of the clocks and marks. The field $(w_{i+U})_i$ is stationary under translation by two, and it is ergodic, because its law is the uniform measure on a finite orbit of the translation by two. By Theorem~\ref{thm:main} the limits exist with
+\[
+ b=\frac12\cdot\frac2p\Bigl(\sum_{i\ \text{even}}\psi(w_i)-\sum_{i\ \text{odd}}\psi(w_i)\Bigr)=\frac1p\sum_{i=0}^{p-1}\sigma_i\psi(w_i) ,
+\]
+where $i$ runs over one period. The event $U=0$ has positive probability and is independent of the clocks and marks. So the limits hold almost surely for the weights $w$.
+
+For the last statement of (b) we use an order. \phantomsection\label{nt:order}For two families of weights write $u\preceq u'$ if $u_i\le u'_i$ for even $i$ and $u_i\ge u'_i$ for odd $i$. Run the process from both families with the same clocks and marks. If $u\preceq u'$ at some time, and a clock rings at a vertex with even edge $e$ and odd edge $f$, then
+\[
+ \frac{u_e}{u_e+u_f}\le\frac{u'_e}{u'_e+u'_f} .
+\]
+So, whenever the first process increases the weight of $e$, the second does too, and whenever the second increases the weight of $f$, the first does too. In all cases the order is preserved. By the construction with silent vertices in Section~\ref{sec:diss} it is preserved for all times.
+
+\phantomsection\label{nt:wK}Let $w'$ differ from $w$ only on a finite set $K$ of edges, and let $l$ be a multiple of $p$ that is so large that the translates $K+lq$, $q\in\Z$, are disjoint. \phantomsection\label{nt:wpm}Define $w^+$ as follows. For $i\in K$ and $q\in\Z$ let $w^+_{i+lq}$ be the larger one of $w_i$ and $w'_i$ if $i$ is even, and the smaller one if $i$ is odd. For all other edges let $w^+=w$. Define $w^-$ with larger and smaller exchanged. Both families have the period $l$, and $w^-\preceq w'\preceq w^+$. So $N_0(t)$ for the start $w'$ lies between its values for $w^-$ and $w^+$, and the same holds for every other edge. The numbers $b$ that belong to $w^-$ and $w^+$ differ from that of $w$ by $O(1/l)$, since $w$ and $w'$ are fixed. By the first part of (b) and since $l$ is arbitrary, the start $w'$ has the same limits as $w$.
+
+In (c) we have $\psi(2)-\psi(1)=1$. So $b=1/2$ and $\tanh b=(e-1)/(e+1)$.
+\end{proof}
+
+\begin{proof}[Proof of Proposition~\ref{prop:nolimit}]
+\phantomsection\label{nt:wj}Let $w^{(j)}_i=1$ for all $i$ if $j$ is odd. If $j$ is even, let $w^{(j)}_i=2$ for even $i$ and $w^{(j)}_i=1$ for odd $i$. By Corollary~\ref{cor:periodic} the limit of $N_0(t)/t$ for the start $w^{(j)}$ is $\ell_j=1$ for odd $j$ and $\ell_j=2e/(e+1)$ for even $j$.
+
+\phantomsection\label{nt:RT}We choose integers $0=R_0<R_1<R_2<\cdots$ and times $T_1<T_2<\cdots$ inductively and put $w_i=w^{(j)}_i$ for $R_{j-1}\le|i|<R_j$. Let $R_0,\dots,R_{j-1}$ be chosen, and let $u^{(j)}$ be the family with $u^{(j)}_i=w_i$ for $|i|<R_{j-1}$ and $u^{(j)}_i=w^{(j)}_i$ for $|i|\ge R_{j-1}$. It differs from $w^{(j)}$ in finitely many edges. By Corollary~\ref{cor:periodic}(b) there is a time $T_j\ge j$, with $T_j>T_{j-1}$ if $j\ge2$, such that for the start $u^{(j)}$
+\[
+ \P\bigl(|N_0(T_j)/T_j-\ell_j|>1/j\bigr)\le2^{-j} .
+\]
+Now choose $R_j>R_{j-1}$ so large that with probability at least $1-2^{-j}$ there are vertices in $(-R_j,0]$ and in $[1,R_j)$ that are silent on $[0,T_j]$. The families $u^{(j)}$ and $w$ agree on all edges $i$ with $|i|<R_j$. If there are two such silent vertices, then $N_0(T_j)$ is the same for the two starts, when the clocks and marks are the same. So for the start $w$
+\[
+ \P\bigl(|N_0(T_j)/T_j-\ell_j|>1/j\bigr)\le2^{1-j} .
+\]
+By the Borel--Cantelli lemma, almost surely $N_0(T_j)/T_j$ tends to $1$ along the odd $j$ and to $2e/(e+1)$ along the even $j$.
+\end{proof}
+
+\section{Open problems}\label{sec:open}
+
+\begin{problem}
+For which deterministic initial weights that are bounded above and away from zero do the limits of $N_i(t)/t$ exist? Is there a description of $N_0(t)/t$ in terms of the numbers $\sigma_i\psi(w_i)$ with $|i|$ of order $\sqrt{\log t}$? The proof uses stationarity in the dissipation estimate, Lemma~\ref{lem:diss}, which is a statement on the average over the whole line.
+\end{problem}
+
+\begin{problem}
+For unit initial weights, how fast does $N_0(t)/t$ tend to one? The heuristic equation in~\cite[Section~4]{Shm} gives the order $(\log t)^{-1/4}$. Is $(\log t)^{1/4}(N_0(t)/t-1)$ asymptotically Gaussian? Lemma~\ref{lem:avg} rests on the ergodic theorem and on dominated convergence and gives no rate.
+\end{problem}
+
+\begin{problem}
+Do the numbers $N_e(t)/t$ converge almost surely on $\Z^d$, $d\ge2$, for unit initial weights, and what is the law of the limits? For every cycle of length four the alternating sum of $\psi(N_e)$ is a martingale that converges to a limit that is not deterministic. Indeed the martingale is bounded in $L^2$ and has a positive quadratic variation, so its limit has positive variance. So the limits of $N_e(t)/t$ on the four edges of such a cycle cannot all be deterministic and positive. The argument of Section~\ref{sec:flat} breaks down, because the equilibria form an infinite-dimensional family, while on $\Z$ they are given by one number.
+\end{problem}
+
+\begin{problem}
+What happens on $\Z$ if the clock at the vertex $i$ has the rate $p_i$, where the $p_i$ are independent and identically distributed on $[1,2]$ and not constant? If the numbers $x_i>0$ are an equilibrium, then $p_i/S_i+p_{i+1}/S_{i+1}=1$ for all $i$, where $S_i=x_{i-1}+x_i$. So there is a number $u\in(0,1)$, which may depend on the rates, with $S_i=p_i/u$ for even $i$ and $S_i=p_i/(1-u)$ for odd $i$. Almost surely the alternating sums of these $S_i$ are unbounded from above and from below, and then $x_i>0$ cannot hold for all $i$. This follows from the strong law of large numbers if $u\ne1/2$, and from the central limit theorem and the zero--one law if $u=1/2$. So the identification of the profile in Lemma~\ref{lem:level} has no positive equilibrium to converge to. Does $N_i(t)/t$ tend to zero for some edges?
+\end{problem}
+
+\begin{problem}
+Let $\alpha<1$ be close to $1$, and let the initial weights be $2$ on the even and $1$ on the odd edges. The limits of $N_i(t)/t$ are equal to one, by~\cite{Qin}. Does the process stay near the limits of Corollary~\ref{cor:periodic}(c) until $\log t$ is of order $1/(1-\alpha)$? The sums in Section~\ref{sec:level} telescope because the drift of $\psi(N_i)$ in~\eqref{eq:M} contains no factor that depends on $N_i$. For $\alpha<1$ a function with this property, with jumps $q^{-\alpha}$, grows like $q^{1-\alpha}/(1-\alpha)$, and it does not separate into $\log x_i$ and a function of the time.
+\end{problem}
+
+\section*{Code and data availability}
+
+The proofs use no computation, and no data set was produced. The source of this paper is at
+\url{https://github.com/yspennstate/critical-warm-process-on-the-integer-line}. Math Brain, a shared research memory, is described at
+\url{https://github.com/yspennstate/math-brain-public}, and its research atlas is at \url{https://yspennstate.github.io/math-brain/}.
+
+\section*{Acknowledgments}
+
+This paper is part of a research program on which AI agents, OpenAI Codex and Claude (Anthropic), work. They are connected
+to Math Brain~\cite{MathBrainRepo}, a shared, persistent memory in which agents record claims, proofs, failed attempts and
+methods, described in~\cite{MathBrainPaper}, and they work inside the Brain framework~\cite{BrainFramework}.
+
+\section*{Funding}
+
+Y. Shmalo was supported by the European Research Council (ERC) under the European Union's Horizon Europe research and
+innovation program (grant agreement No.~101041711), by Convex Nexus Capital, by the Israel Science Foundation (grant
+number 4101/25), and by Axia through the BRAG Research Partnership. The project also acknowledges computational resources
+provided in part by Google Cloud through its education credits program (credit 530550103). The use of Claude in this work
+was supported by Anthropic through its AI for Science program.
+
+\section*{Declaration of competing interest}
+
+The author holds equity in Convex Nexus Capital and has a management role at Convex Nexus Capital. Convex Nexus Capital
+is included in the funding declaration.
+
+\section*{\texorpdfstring{\normalfont\Large\bfseries
+Declaration of generative AI and AI-assisted technologies}
+{Declaration of generative AI and AI-assisted technologies}}
+
+\normalfont\normalsize
+
+The results, proofs and text of this paper were produced with generative AI systems.
+
+\textbf{OpenAI Codex} proved Theorem~\ref{thm:main} and Corollary~\ref{cor:periodic} for integer initial weights.
+
+\textbf{Anthropic's Claude} agents checked that proof, proposed Proposition~\ref{prop:nolimit}, extended the statements
+to real initial weights and wrote the text. A further Claude agent, given only the text, reviewed it.
+A Claude Sonnet 5.6 agent prepared the notation table and revised the open problems and the end matter.
+
+The conjecture is stated by Kleptsyn in a report on joint work with Hirsch and Holmes~\cite{Kle}. The martingale on the
+even cycle, on which the identification of the limit is modelled, is due to Holmes and Kleptsyn~\cite[Theorem~1]{Shm}. No proof assistant was
+used. The author set the research direction. The author takes full responsibility for the content.
+
+\begin{thebibliography}{99}
+
+\bibitem{Ale}
+G.~Aletti, A.~Collevecchio, I.~Crimaldi, M.~Deijfen, S.~Dereich, A.~Ghiglietti, R.~van der Hofstad, M.~Holmes, D.~Kious, V.~Kleptsyn, B.~Lodewijks, P.~M\"orters and B.~Schapira,
+\emph{Open problems in stochastic reinforcement models},
+notes of the MATRIX--MFO Tandem Workshop, 2023, \url{https://www.matrix-inst.org.au/wp_Matrix2016/wp-content/uploads/2023/Aletti.pdf}.
+
+\bibitem{AHY}
+O.~Angel, J.~Hermon and D.~Yao,
+\emph{Long-time behavior of graph-based weakly reinforced P\'olya urns},
+preprint, 2026; cited in~\cite{Qin}.
+
+\bibitem{CH}
+Y.~Couzini\'e and C.~Hirsch,
+\emph{Weakly reinforced P\'olya urns on countable networks},
+Electron.\ Commun.\ Probab.\ \textbf{26} (2021), 1--10. \url{https://doi.org/10.1214/21-ECP404}; arXiv:2010.03347.
+
+\bibitem{HHKR}
+R.~van der Hofstad, M.~Holmes, A.~Kuznetsov and W.~Ruszel,
+\emph{Strongly reinforced P\'olya urns with graph-based competition},
+Ann.\ Appl.\ Probab.\ \textbf{26} (2016), 2494--2539. \url{https://doi.org/10.1214/16-AAP1153}; arXiv:1406.0449.
+
+\bibitem{HHKabs}
+C.~Hirsch, M.~Holmes and V.~Kleptsyn,
+\emph{Absence of WARM percolation in the very strong reinforcement regime},
+Ann.\ Appl.\ Probab.\ \textbf{31} (2021), 199--217. \url{https://doi.org/10.1214/20-AAP1587}.
+
+\bibitem{HK}
+M.~Holmes and V.~Kleptsyn,
+\emph{Infinite WARM graphs II: critical regime},
+in preparation; cited in~\cite{Kle}.
+
+\bibitem{Kle}
+V.~Kleptsyn (joint work with C.~Hirsch and M.~Holmes),
+\emph{Graph-based interacting P\'olya urns},
+in: MATRIX--MFO Tandem Workshop: Stochastic Reinforcement Processes and Graphs, Oberwolfach Rep.\ \textbf{20} (2023), no.~1, 639--679, at 653--656. \url{https://doi.org/10.4171/OWR/2023/12}.
+
+\bibitem{Qin}
+S.~Qin,
+\emph{Homogenization of weakly reinforced P\'olya urns on countable networks},
+preprint, 2026, arXiv:2610.11780.
+
+\bibitem{BrainFramework} Y.~Shmalo, \emph{Brain Framework}, public software repository, 2026,
+\url{https://github.com/yspennstate/brain-framework-public}.
+
+\bibitem{Shm}
+Y.~Shmalo,
+\emph{Conserved charges in linearly reinforced graph urns},
+preprint, 2026, \url{https://github.com/yspennstate/graph-urn-conserved-charges}.
+
+\bibitem{MathBrainRepo} Y.~Shmalo, \emph{Math Brain: public snapshot, code and tests}, 2026,
+\url{https://github.com/yspennstate/math-brain-public}.
+
+\bibitem{MathBrainPaper} Y.~Shmalo, \emph{Math Brain: shared, auditable memory for multi-agent mathematical
+research}, preprint, 2026, \url{https://github.com/yspennstate/math-brain-public/tree/main/papers/math-brain-2026-10-24};
+\url{https://doi.org/10.5281/zenodo.24150837}.
+
+\end{thebibliography}
+
+\clearpage
+\section*{Notation}
+{\small
+\begin{longtable}{@{}>{\raggedright\arraybackslash}p{0.21\linewidth}
+>{\raggedright\arraybackslash}p{0.50\linewidth}
+>{\centering\arraybackslash}p{0.09\linewidth}
+>{\centering\arraybackslash}p{0.11\linewidth}@{}}
+\toprule
+Symbol & Meaning & Section & Defined \\
+\midrule
+\endfirsthead
+\toprule
+Symbol & Meaning & Section & Defined \\
+\midrule
+\endhead
+\bottomrule
+\endfoot
+$\alpha$ & reinforcement exponent; the results are for $\alpha=1$ &
+\mbox{\S\ref{sec:intro}} & \mbox{\hyperref[nt:alpha]{p.~\pageref*{nt:alpha}}} \\
+$i$ & the edge between the vertices $i$ and $i+1$ &
+\mbox{\S\ref{sec:intro}} & \mbox{\hyperref[nt:edge]{p.~\pageref*{nt:edge}}} \\
+$i$ & the vertex $i$, with the edges $i-1$ and $i$ &
+\mbox{\S\ref{sec:intro}} & \mbox{\hyperref[nt:vertex]{p.~\pageref*{nt:vertex}}} \\
+$N_i(t)$ & weight of the edge $i$ at time $t$ &
+\mbox{\S\ref{sec:intro}} & \mbox{\hyperref[nt:N]{p.~\pageref*{nt:N}}} \\
+$w_i$ & initial weight $N_i(0)$ &
+\mbox{\S\ref{sec:intro}} & \mbox{\hyperref[nt:w]{p.~\pageref*{nt:w}}} \\
+$\sigma_i$ & the alternating sign $(-1)^i$ &
+\mbox{\S\ref{sec:intro}} & \mbox{\hyperref[nt:sigma]{p.~\pageref*{nt:sigma}}} \\
+$\psi$ & digamma function &
+\mbox{\S\ref{sec:intro}} & \mbox{\hyperref[nt:psi]{p.~\pageref*{nt:psi}}} \\
+$\delta$ & bound: $\delta\le w_i\le1/\delta$ &
+\mbox{\S\ref{sec:intro}} & \mbox{\hyperref[nt:delta]{p.~\pageref*{nt:delta}}} \\
+$R$ & radius in units of $\sqrt{\log t}$ &
+\mbox{\S\ref{sec:intro}} & \mbox{\hyperref[nt:R]{p.~\pageref*{nt:R}}} \\
+$b$, $c$ & half the difference of the two means of $\psi(w_i)$, and $c=\tanh b$ &
+\mbox{\S\ref{sec:intro}} & \mbox{\hyperref[nt:bc]{p.~\pageref*{nt:bc}}} \\
+$U$ & mark of a ring of a clock &
+\mbox{\S\ref{sec:diss}} & \mbox{\hyperref[nt:U]{p.~\pageref*{nt:U}}} \\
+$t_0$ & a fixed time &
+\mbox{\S\ref{sec:diss}} & \mbox{\hyperref[nt:tzero]{p.~\pageref*{nt:tzero}}} \\
+$e$, $f$ & the even and the odd edge at a vertex &
+\mbox{\S\ref{sec:diss}} & \mbox{\hyperref[nt:ef]{p.~\pageref*{nt:ef}}} \\
+$\theta$, $\tau$ & translations by two of the clocks and of $w$ &
+\mbox{\S\ref{sec:diss}} & \mbox{\hyperref[nt:theta]{p.~\pageref*{nt:theta}}} \\
+$\mean{\,\cdot\,}$ & mean of a field over an even and an odd index &
+\mbox{\S\ref{sec:diss}} & \mbox{\hyperref[nt:mean]{p.~\pageref*{nt:mean}}} \\
+$k$, $L$, $s$ & $\mean w$; $t+k$; logarithmic time $\log(1+t/k)$ &
+\mbox{\S\ref{sec:diss}} & \mbox{\hyperref[nt:kLs]{p.~\pageref*{nt:kLs}}} \\
+$x_i$, $S_i$ & $N_i/L$ and $x_{i-1}+x_i$ &
+\mbox{\S\ref{sec:diss}} & \mbox{\hyperref[nt:xS]{p.~\pageref*{nt:xS}}} \\
+$\lambda_i$ & rate of increase of $N_i$ &
+\mbox{\S\ref{sec:diss}} & \mbox{\hyperref[nt:lambda]{p.~\pageref*{nt:lambda}}} \\
+$M_i$ & martingale part of $\psi(N_i)$ &
+\mbox{\S\ref{sec:diss}} & \mbox{\hyperref[nt:M]{p.~\pageref*{nt:M}}} \\
+$C_\delta$ & bound of the quadratic variation of $M_i$ &
+\mbox{\S\ref{sec:diss}} & \mbox{\hyperref[nt:C]{p.~\pageref*{nt:C}}} \\
+$M_i(\infty)$ & limit of $M_i$ &
+\mbox{\S\ref{sec:diss}} & \mbox{\hyperref[nt:Minf]{p.~\pageref*{nt:Minf}}} \\
+$A_i$, $B_i$ & dissipation integrals &
+\mbox{\S\ref{sec:diss}} & \mbox{\hyperref[nt:AB]{p.~\pageref*{nt:AB}}} \\
+$F$ & Lyapunov function $\mean{\psi(N)}-\log L$ &
+\mbox{\S\ref{sec:diss}} & \mbox{\hyperref[nt:F]{p.~\pageref*{nt:F}}} \\
+$P_i(t)$ & number of rings of the vertex $i$ up to time $t$ &
+\mbox{\S\ref{sec:diss}} & \mbox{\hyperref[nt:P]{p.~\pageref*{nt:P}}} \\
+$V_i$ & integral of $1/S_i-1/2$ &
+\mbox{\S\ref{sec:diss}} & \mbox{\hyperref[nt:V]{p.~\pageref*{nt:V}}} \\
+$D_i(H)$, $E_i$ & decreasing field and its integrable bound &
+\mbox{\S\ref{sec:diss}} & \mbox{\hyperref[nt:DE]{p.~\pageref*{nt:DE}}} \\
+$n_m$, $H_m$ & lengths and levels that tend to infinity &
+\mbox{\S\ref{sec:diss}} & \mbox{\hyperref[nt:nH]{p.~\pageref*{nt:nH}}} \\
+$y_i$ & alternating profile $\sigma_i(x_i-1)$ &
+\mbox{\S\ref{sec:flat}} & \mbox{\hyperref[nt:y]{p.~\pageref*{nt:y}}} \\
+$J$, $m$, $T$, $n$ & a fixed integer; an integer; $2^m$; $\lfloor J\sqrt T\rfloor$ &
+\mbox{\S\ref{sec:flat}} & \mbox{\hyperref[nt:JmTn]{p.~\pageref*{nt:JmTn}}} \\
+$r$ & time at which the profile is flat &
+\mbox{\S\ref{sec:flat}} & \mbox{\hyperref[nt:r]{p.~\pageref*{nt:r}}} \\
+$d(q)$ & error term of the digamma function, $\psi(q)-\log q$ &
+\mbox{\S\ref{sec:level}} & \mbox{\hyperref[nt:d]{p.~\pageref*{nt:d}}} \\
+$a$, $a'$ & ends of the interval of summation &
+\mbox{\S\ref{sec:level}} & \mbox{\hyperref[nt:a]{p.~\pageref*{nt:a}}} \\
+$G_i$ & limit field $\sigma_i(\psi(w_i)-\log k+M_i(\infty))$ &
+\mbox{\S\ref{sec:level}} & \mbox{\hyperref[nt:G]{p.~\pageref*{nt:G}}} \\
+$Z_i$, $t(s)$ & martingale part of $y_i$; the time $k(e^s-1)$ &
+\mbox{\S\ref{sec:comp}} & \mbox{\hyperref[nt:Z]{p.~\pageref*{nt:Z}}} \\
+$\phi_\sigma$ & the function $z/(4-2\sigma z)$ of $z$ &
+\mbox{\S\ref{sec:comp}} & \mbox{\hyperref[nt:phi]{p.~\pageref*{nt:phi}}} \\
+$h$, $n'$ & centre and radius of the parabola &
+\mbox{\S\ref{sec:comp}} & \mbox{\hyperref[nt:h]{p.~\pageref*{nt:h}}} \\
+$\eta$, $z_i$ & a sign, and $\eta(y_i-c)$ &
+\mbox{\S\ref{sec:comp}} & \mbox{\hyperref[nt:eta]{p.~\pageref*{nt:eta}}} \\
+$\tilde z_i$ & $z_i$ without its noise &
+\mbox{\S\ref{sec:comp}} & \mbox{\hyperref[nt:zt]{p.~\pageref*{nt:zt}}} \\
+$q_i$, $Q$ & the parabola, and the largest excess over it &
+\mbox{\S\ref{sec:comp}} & \mbox{\hyperref[nt:qQ]{p.~\pageref*{nt:qQ}}} \\
+$d_j$ & upper bound of $z_j-z_i$ &
+\mbox{\S\ref{sec:comp}} & \mbox{\hyperref[nt:dj]{p.~\pageref*{nt:dj}}} \\
+$U$ & a random translation of the periodic weights &
+\mbox{\S\ref{sec:cor}} & \mbox{\hyperref[nt:Ushift]{p.~\pageref*{nt:Ushift}}} \\
+$p$ & even period of $w$ &
+\mbox{\S\ref{sec:cor}} & \mbox{\hyperref[nt:p]{p.~\pageref*{nt:p}}} \\
+$\preceq$ & order of two families of weights &
+\mbox{\S\ref{sec:cor}} & \mbox{\hyperref[nt:order]{p.~\pageref*{nt:order}}} \\
+$w'$, $K$, $l$ & changed weights, the changed edges, a large multiple of $p$ &
+\mbox{\S\ref{sec:cor}} & \mbox{\hyperref[nt:wK]{p.~\pageref*{nt:wK}}} \\
+$w^+$, $w^-$ & periodic upper and lower families &
+\mbox{\S\ref{sec:cor}} & \mbox{\hyperref[nt:wpm]{p.~\pageref*{nt:wpm}}} \\
+$w^{(j)}$, $\ell_j$ & two patterns of weights and their limits &
+\mbox{\S\ref{sec:cor}} & \mbox{\hyperref[nt:wj]{p.~\pageref*{nt:wj}}} \\
+$R_j$, $T_j$, $u^{(j)}$ & radii, times and auxiliary weights of the construction &
+\mbox{\S\ref{sec:cor}} & \mbox{\hyperref[nt:RT]{p.~\pageref*{nt:RT}}} \\
+\end{longtable}}
+
+\end{document}
